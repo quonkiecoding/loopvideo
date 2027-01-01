@@ -3,30 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>▶</title>
+<title>Click for a cookie</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   video{width:100%;height:100%;object-fit:contain;display:block}
-  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vmin;padding:24px;background:radial-gradient(circle at 50% 35%,#ffe9c2,#f3b562 60%,#c9742f);color:#4a2308;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
-  .cookie{font-size:min(34vmin,200px);line-height:1;filter:drop-shadow(0 16px 16px #0004);animation:bob 2.4s ease-in-out infinite}
-  h1{margin:0;font-size:clamp(28px,7vmin,56px)}
-  button{width:min(86vw,460px);padding:28px;border:0;border-radius:999px;background:#6b3410;color:#fff;font-weight:800;font-size:clamp(24px,6vmin,36px);font-family:inherit;box-shadow:0 10px 0 #3d1b05,0 20px 35px #0005;cursor:pointer;transition:transform .1s,box-shadow .1s}
-  button:active{transform:translateY(8px);box-shadow:0 2px 0 #3d1b05,0 8px 15px #0005}
-  @keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
-  @media (prefers-reduced-motion:reduce){.cookie{animation:none}}
+  #cover{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+  button{width:min(70vmin,360px);aspect-ratio:1;border:0;border-radius:0;padding:24px;background:#fff;color:#000;font:700 clamp(28px,8vmin,44px)/1.2 system-ui,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
 <video src="video.mp4" loop playsinline preload="auto"></video>
-<div id="cover">
-  <div class="cookie" aria-hidden="true">🍪</div>
-  <h1>Your cookie is ready!</h1>
-  <button>Click for a cookie</button>
-</div>
+<div id="cover"><button>Click for a cookie</button></div>
 <script>
   const v = document.querySelector('video');
-  const b = document.querySelector('button');
-  b.onclick = () => v.play().then(() => document.getElementById('cover').remove()).catch(() => {});
+  const c = document.getElementById('cover');
+  c.querySelector('button').onclick = () => v.play().then(() => c.remove()).catch(() => {});
 </script>
 </body>
 </html>
